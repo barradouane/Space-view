@@ -1,0 +1,59 @@
+<header class="header">
+  <a class="logo-section" [routerLink]="[listMenu[0].link]">
+    <div class="logo-text">
+      <span class="cyan">Space</span>
+      <span>View</span>
+    </div>
+  </a>
+
+  <nav class="desktop-menu">
+    <a
+      *ngFor="let chose of listMenu; let i = index"
+      class="menu-item"
+      [routerLink]="[chose.link]"
+      [class.active]="i === headerService.currentPage"
+      (click)="headerService.selectPage(i)"
+    >
+      {{ fixedPathTranslate + "ITEMS." + chose.name | translate }}
+    </a>
+  </nav>
+
+  <div class="right-section">
+    <div class="desktop-buttons">
+      <a class="help-btn" [routerLink]="[listButton[0]]" (click)="headerService.selectPage(6)" [class.active]="6 === headerService.currentPage">
+        {{ fixedPathTranslate + "BUTTONS.BUTTON_1" | translate }}
+      </a>
+      <a class="signup-btn" [routerLink]="[listButton[1]]" (click)="headerService.selectPage(7); headerService.switchToAccountCreation()">
+        {{ fixedPathTranslate + "BUTTONS.BUTTON_2" | translate }}
+      </a>
+    </div>
+
+    <button class="burger-btn" title="Menu" aria-label="Menu" (click)="headerService.isMenuOpen = !headerService.isMenuOpen">
+      <svg *ngIf="!headerService.isMenuOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+      <svg *ngIf="headerService.isMenuOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="close-icon">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="6" y1="18" x2="18" y2="6"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mobile-menu" *ngIf="headerService.isMenuOpen">
+    <div *ngFor="let chose of listMenu; let i = index">
+      <a [routerLink]="[chose.link]" [class.active]="i === headerService.currentPage" (click)="headerService.selectPage(i); headerService.isMenuOpen = false">
+        {{ fixedPathTranslate + "ITEMS." + chose.name | translate }}
+      </a>
+    </div>
+    <div class="menu-divider"></div>
+    <a [routerLink]="[listButton[0]]" (click)="headerService.isMenuOpen = false">
+      {{ fixedPathTranslate + "BUTTONS.BUTTON_1" | translate }}
+    </a>
+    <a class="signup-link" [routerLink]="[listButton[1]]" (click)="headerService.isMenuOpen = false">
+      {{ fixedPathTranslate + "BUTTONS.BUTTON_2" | translate }}
+    </a>
+  </div>
+</header>
+<div class="header-spacer"></div>

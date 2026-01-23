@@ -1,0 +1,65 @@
+/* --- 1. LE FOND ESPACE --- */
+.create-account-bg {
+  /* Image temporaire Unsplash (Voie Lactée). 
+     Tu pourras remettre ton chemin local '../assets/...' plus tard. */
+  background-image: url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative; /* Nécessaire pour l'overlay */
+  z-index: 0;
+}
+
+/* Le filtre sombre pour la lisibilité (Indispensable) */
+.create-account-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 13, 23, 0.75); /* Filtre sombre bleu nuit */
+  z-index: -1;
+}
+
+/* --- 2. ANIMATIONS & INTERACTIONS --- */
+.hover-font:hover {
+  transition: all 0.3s ease-in-out;
+  transform: scale(1.05) !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5); /* Lueur d'étoile au survol */
+}
+
+.form-annimation {
+  /* Animation fluide "pop" */
+  animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* --- 3. INPUTS --- */
+
+/* J'ai supprimé le doublon. On garde une couleur claire pour le thème sombre */
+input::placeholder {
+  color: #a0aab5; /* Gris clair bleuté */
+  opacity: 0.8;
+}
+
+/* --- 4. FIX AUTOFILL (Chrome/Safari) --- 
+   Empêche le fond blanc moche quand le navigateur remplit les champs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.05) inset !important;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s;
+}

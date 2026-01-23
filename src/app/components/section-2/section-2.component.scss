@@ -1,0 +1,51 @@
+/* Animation d'apparition de l'image (Fade In + Zoom léger) */
+.animate-reveal {
+  animation: reveal 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Animation du texte qui remonte */
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out forwards;
+  opacity: 0; /* Caché au début */
+  animation-delay: 0.3s; /* Attend un peu que l'image apparaisse */
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loader personnalisé (Planète qui tourne) */
+.loader-space {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #3b82f6; /* Bleu */
+  border-bottom-color: #a855f7; /* Violet */
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 15px rgba(62, 142, 255, 0.3);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,67 @@
+.title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  background: linear-gradient(to top, #f0f0f0 0%, #eeeeee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation-delay: 0.9s;
+  animation-fill-mode: both;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+
+  @media (max-width: 1280px) {
+    font-size: 1.5rem;
+  }
+}
+
+.list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 0 0.75rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 641px) and (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (min-width: 1025px) and (max-width: 1536px) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  letter-spacing: 0.01em;
+}
+
+.released-date {
+  color: rgb(107, 114, 128);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+
+  .date-value {
+    color: rgb(229, 231, 235);
+    margin-left: 0.25rem;
+  }
+}

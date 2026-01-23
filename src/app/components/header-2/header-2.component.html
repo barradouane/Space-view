@@ -1,0 +1,75 @@
+<header
+  class="header flex-component text-white w-full"
+>
+  <a
+    class="flex-component left-side flex items-center gap-2 cursor-pointer group"
+    [routerLink]="[listMenu[0].link]"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12h20"></path>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        <circle cx="12" cy="12" r="10"></circle>
+    </svg>
+
+    <div class="flex items-center text-xl font-bold tracking-wider">
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Space</span>
+      <span class="text-white ml-1">VIEW</span>
+    </div>
+  </a>
+
+  <div class="flex-component middle-side flex-1"></div>
+
+  <div class="flex-component right-side flex items-center gap-4">
+    <!-- Collection Button -->
+    <a
+      class="collection-btn relative group cursor-pointer p-2 rounded-full hover:bg-white/5 transition-all"
+      [routerLink]="[listButton[0]]"
+      (click)="headerService.selectPage(6)"
+      [ngClass]="{ 'text-blue-400': 6 === headerService.currentPage }"
+      title="Ma Collection"
+    >
+      <svg
+        class="w-8 h-8 transition-all duration-300 group-hover:scale-110 group-hover:text-blue-400"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12.89 5.87988H5.10999C3.39999 5.87988 2 7.27987 2 8.98987V20.3499C2 21.7999 3.04 22.4199 4.31 21.7099L8.23999 19.5199C8.65999 19.2899 9.34 19.2899 9.75 19.5199L13.68 21.7099C14.95 22.4199 15.99 21.7999 15.99 20.3499V8.98987C16 7.27987 14.6 5.87988 12.89 5.87988Z"
+          stroke="currentColor" 
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M16 8.98987V20.3499C16 21.7999 14.96 22.4099 13.69 21.7099L9.76001 19.5199C9.34001 19.2899 8.65999 19.2899 8.23999 19.5199L4.31 21.7099C3.04 22.4099 2 21.7999 2 20.3499V8.98987C2 7.27987 3.39999 5.87988 5.10999 5.87988H12.89C14.6 5.87988 16 7.27987 16 8.98987Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M22 5.10999V16.47C22 17.92 20.96 18.53 19.69 17.83L16 15.77V8.98999C16 7.27999 14.6 5.88 12.89 5.88H8V5.10999C8 3.39999 9.39999 2 11.11 2H18.89C20.6 2 22 3.39999 22 5.10999Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span *ngIf="6 === headerService.currentPage" class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-blue-400 rounded-full shadow-[0_0_8px_#4facfe]"></span>
+    </a>
+
+    <!-- Logout Button -->
+    <button
+      class="logout-btn flex items-center gap-2 px-4 py-2 rounded-full hover:bg-red-600/20 transition-all duration-300 text-red-400 hover:text-red-300"
+      (click)="logout()"
+      title="Déconnexion"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+      </svg>
+      <span class="hidden md:inline text-sm font-medium">Logout</span>
+    </button>
+  </div>
+</header>
+<div class="header-spacing"></div>

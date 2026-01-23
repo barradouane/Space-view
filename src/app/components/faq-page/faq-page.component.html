@@ -1,0 +1,120 @@
+<div
+  class="auth-bg-auth p-3 flex items-center justify-center flex-col gap-2 min-w-full min-h-full min-w-screen"
+>
+  <div
+    class="container-form w-full max-w-[90%] max-md:min-w-full max-md:px-2 mx-auto bg-black/70 shadow-2xl inset-shadow-sm rounded-3xl pb-8 px-8 max-sm:px-0 flex flex-col items-center relative form-annimation space-y-4 border border-white/10 backdrop-blur-md"
+  >
+    <div class="bg-white/5 rounded-full p-2 px-6 mt-5 flex items-center gap-3 border border-white/10 shadow-[0_0_15px_rgba(62,142,255,0.2)]">
+      <svg
+        class="h-10 w-10 text-blue-400"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      
+      <h2
+        class="text-3xl font-semibold text-white text-center max-sm:text-2xl"
+        style="
+          background: linear-gradient(to right, #ffffff 0%, #a0aab5 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        "
+      >
+        {{ fixedPathTranslate + "TITLE" | translate }}
+      </h2>
+    </div>
+
+    <ul class="space-y-4 w-full mt-4">
+      <li
+        *ngFor="let item of faqList; let i = index"
+        class="faq-item shadow-lg transition duration-300 cursor-pointer overflow-hidden border border-white/10"
+        [ngClass]="{
+          'ring-1 ring-blue-500/50 bg-[#15192b] rounded-2xl shadow-[0_0_20px_rgba(62,142,255,0.15)]':
+            activeIndex === i,
+          'bg-black/40 hover:bg-white/5 rounded-xl':
+            activeIndex !== i
+        }"
+      >
+        <button
+          (click)="toggleFaq(i)"
+          class="w-full text-left px-6 py-5 flex items-center justify-between focus:outline-none group cursor-pointer"
+          [attr.aria-expanded]="activeIndex === i"
+        >
+          <span class="flex items-center gap-4">
+            <span
+              class="font-bold text-lg"
+              style="
+                background: linear-gradient(to top, #4facfe 0%, #00f2fe 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+              "
+            >
+              Q{{ i + 1 }}
+            </span>
+            
+            <span
+              class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors"
+            >
+              {{ item.question }}
+            </span>
+          </span>
+
+          <span>
+            <svg
+              *ngIf="activeIndex !== i"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 text-gray-400 group-hover:text-blue-400 transition transform group-hover:scale-110"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+              />
+            </svg>
+            
+            <svg
+              *ngIf="activeIndex === i"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 text-blue-400 transform rotate-45 transition duration-300"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+              />
+            </svg>
+          </span>
+        </button>
+
+        <div
+          *ngIf="activeIndex === i"
+          id="faq-answer-{{ i }}"
+          class="faq-answer px-7 pb-6 pt-2 border-t border-white/5"
+          style="background: rgba(0,0,0,0.2);"
+        >
+          <span
+            [innerHTML]="item.answer"
+            class="text-gray-300 font-normal leading-relaxed text-base block animate-fade-in"
+          ></span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,194 @@
+<div
+  class="auth-bg-auth p-3 flex items-center justify-center flex-col gap-2 min-w-full min-h-full min-w-screen"
+>
+  <div
+    class="flex justify-center items-center gap-2 py-2 animate-fade-down flex-wrap bg-black/60 px-8 rounded-full shadow-lg min-w-max border border-white/10 backdrop-blur-md header-animation"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-12 w-12 text-white"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M2 12h20"></path>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+      <circle cx="12" cy="12" r="10"></circle>
+    </svg>
+
+    <div
+      class="text-3xl font-bold animate-fade-in flex gap-2 header-animation"
+    >
+      <span
+        class="text-3xl font-bold animate-fade-in gradient-text-space"
+        >Space</span
+      >
+      <span
+        class="text-3xl font-bold animate-fade-in gradient-text-view"
+        >View</span
+      >
+    </div>
+  </div>
+
+  <div
+    class="bg-black/70 container-form w-full max-w-4xl mx-auto shadow-2xl inset-shadow-sm rounded-3xl py-5 px-4 max-sm:px-3 flex flex-col items-center relative form-annimation border border-white/10 backdrop-blur-sm"
+  >
+    <h2
+      class="text-4xl font-semibold text-white mb-6 text-center max-sm:text-2xl gradient-title"
+    >
+      {{ fixedPathTranslate + "TITLE" | translate }}
+    </h2>
+
+    <form class="w-full flex flex-col gap-5 mt-3">
+      
+      <div class="flex gap-4 max-lg:flex-col">
+        <div class="flex-1">
+          <div class="ml-4 text-lg font-medium text-blue-200 mb-1">
+            {{ fixedPathTranslate + "CHAMP_1" | translate }}
+          </div>
+          <div
+            class="flex justify-between items-center gap-2 w-full py-3 px-4 rounded-full shadow-md border border-white/20 bg-white/5 transition-colors hover:border-blue-400/50"
+          >
+            <input
+              type="text"
+              name="email"
+              class="w-full focus:outline-none transition text-white bg-transparent placeholder-gray-400"
+              placeholder="{{ fixedPathTranslate + 'CHAMP_1' | translate }}"
+              (click)="errorMessage = ''"
+              [(ngModel)]="info.last_name"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="flex-1">
+          <div class="ml-4 text-lg font-medium text-blue-200 mb-1">
+            {{ fixedPathTranslate + "CHAMP_2" | translate }}
+          </div>
+          <div
+            class="flex justify-between items-center gap-2 w-full py-3 px-4 rounded-full shadow-md border border-white/20 bg-white/5 transition-colors hover:border-blue-400/50"
+          >
+            <input
+              type="email"
+              name="email"
+              class="w-full focus:outline-none transition text-white bg-transparent placeholder-gray-400"
+              placeholder="{{ fixedPathTranslate + 'CHAMP_2' | translate }}"
+              (click)="errorMessage = ''"
+              [(ngModel)]="info.first_name"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 max-lg:flex-col">
+        <div class="flex-1">
+          <div class="ml-4 text-lg font-medium text-blue-200 mb-1">
+            {{ fixedPathTranslate + "CHAMP_3" | translate }}
+          </div>
+          <div
+            class="flex justify-between items-center gap-2 w-full py-3 px-4 rounded-full shadow-md border border-white/20 bg-white/5 transition-colors hover:border-blue-400/50"
+          >
+            <input
+              type="email"
+              name="email"
+              class="w-full focus:outline-none transition text-white bg-transparent placeholder-gray-400"
+              placeholder="{{ fixedPathTranslate + 'CHAMP_3' | translate }}"
+              (click)="errorMessage = ''"
+              required
+              [(ngModel)]="info.object"
+            />
+          </div>
+        </div>
+
+        <div class="flex-1">
+          <div class="ml-4 text-lg font-medium text-blue-200 mb-1">
+            {{ fixedPathTranslate + "CHAMP_4" | translate }}
+            <span class="text-blue-400 font-bold text-sm ml-2 opacity-80">
+              {{ fixedPathTranslate + "CHAMP_7" | translate }}
+            </span>
+          </div>
+          <div
+            class="flex justify-between items-center gap-2 w-full py-3 px-4 rounded-full shadow-md border border-white/20 bg-white/5 transition-colors hover:border-blue-400/50"
+          >
+            <input
+              type="email"
+              name="email"
+              class="w-full focus:outline-none transition text-white bg-transparent placeholder-gray-400"
+              placeholder="{{ fixedPathTranslate + 'CHAMP_4' | translate }}"
+              (click)="errorMessage = ''"
+              [(ngModel)]="info.email"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1">
+        <div class="ml-4 text-lg font-medium text-blue-200 mb-1">
+          {{ fixedPathTranslate + "CHAMP_5" | translate }}
+        </div>
+        <div class="flex gap-2">
+          <div
+            class="flex justify-between items-center gap-2 w-full py-3 px-4 rounded-full shadow-md border border-white/20 bg-white/5 transition-colors hover:border-blue-400/50"
+          >
+            <input
+              type="text"
+              name="number"
+              class="w-full focus:outline-none transition text-white bg-transparent placeholder-gray-400"
+              placeholder="7 77 77 77 77"
+              (click)="errorMessage = ''"
+              [(ngModel)]="info.number"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1">
+        <div class="ml-4 text-lg font-medium text-blue-200 mb-1">
+          {{ fixedPathTranslate + "CHAMP_6" | translate }}
+        </div>
+        <div
+          class="flex justify-between items-center gap-2 w-full py-3 px-4 rounded-2xl shadow-md border border-white/20 bg-white/5 transition-colors hover:border-blue-400/50"
+        >
+          <textarea
+            name="message"
+            rows="4"
+            class="w-full focus:outline-none transition text-white bg-transparent placeholder-gray-400 resize-none"
+            placeholder="{{ fixedPathTranslate + 'CHAMP_6' | translate }}"
+            (click)="errorMessage = ''"
+            [(ngModel)]="info.message"
+            required
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center" *ngIf="isloading">
+        <div
+          class="w-9 h-9 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"
+        ></div>
+      </div>
+
+      <div
+        *ngIf="errorMessage"
+        class="text-center text-lg font-medium text-red-400 bg-red-900/20 py-2 rounded-lg"
+      >
+        {{ errorMessage | translate }}
+      </div>
+
+      <div class="text-center self-end">
+        <button
+          (click)="send()"
+          type="submit"
+          class="min-w-3/4 max-lg:w-full text-white text-xl max-md:text-lg font-semibold px-10 py-3 rounded-full shadow-[0_0_15px_rgba(62,142,255,0.5)] transform hover:scale-105 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-500/50 hover:cursor-pointer hover:shadow-[0_0_25px_rgba(62,142,255,0.8)] gradient-button"
+        >
+          {{ fixedPathTranslate + "BUTTON" | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<footer class="footer-minimal">
+  <div class="footer-divider"></div>
+  
+  <div class="footer-container">
+    <div class="footer-main">
+      <a routerLink="/" class="footer-logo">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            <circle cx="12" cy="12" r="10"></circle>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="text-blue-400">Space</span>
+          <span class="text-white">VIEW</span>
+        </div>
+      </a>
+
+      <div class="footer-socials">
+        <a
+          *ngFor="let item of navigation.socielMedia"
+          [href]="item.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          <img
+            class="social-icon"
+            [src]="'assets/svgs/footer/' + item.icon + '.svg'"
+            alt="{{ item.icon }}"
+          />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">&copy; {{ currentYear }} Space VIEW. {{ this.fixedPathTranslate + "RIGHTS" | translate }}</p>
+    </div>
+  </div>
+</footer>

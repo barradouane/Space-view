@@ -1,0 +1,104 @@
+<div class="w-screen min-h-screen bg-[url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=2000')] bg-cover bg-center bg-fixed relative select-none cursor-default">
+  <div class="absolute inset-0 bg-gradient-to-b from-slate-950/95 via-slate-900/90 to-slate-950/95"></div>
+  
+  <!-- Content -->
+  <div class="relative z-10 w-full min-h-screen">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 md:px-8 pt-8 sm:pt-12 pb-8">
+      
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <button 
+            (click)="goBack()"
+            class="mb-4 px-3 sm:px-4 py-2 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-600/30 rounded-lg text-white text-sm font-medium transition-all backdrop-blur-sm flex items-center gap-2">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Retour à la galerie
+          </button>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-2 select-text">
+            Mes Favoris
+          </h1>
+          <p class="text-slate-400 text-base sm:text-lg select-text">
+            {{ images.length }} image{{ images.length > 1 ? 's' : '' }} sauvegardée{{ images.length > 1 ? 's' : '' }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="loading" class="flex items-center justify-center py-20">
+        <div class="flex flex-col items-center gap-4">
+          <div class="animate-spin rounded-full h-16 w-16 border-4 border-slate-700 border-t-blue-500"></div>
+          <p class="text-white text-lg font-medium">Chargement de vos favoris...</p>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!loading && images.length === 0" class="flex items-center justify-center py-20">
+        <div class="text-center max-w-md">
+          <svg class="w-24 h-24 mx-auto mb-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          </svg>
+          <h3 class="text-2xl font-bold text-white mb-3">Aucun favori</h3>
+          <p class="text-slate-400 mb-6">Vous n'avez pas encore ajouté d'images à vos favoris.</p>
+          <button 
+            (click)="goBack()"
+            class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-semibold transition-all">
+            Explorer la galerie
+          </button>
+        </div>
+      </div>
+
+      <!-- Images Grid -->
+      <div *ngIf="!loading && images.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div 
+          *ngFor="let image of images; trackBy: trackById"
+          class="group relative bg-slate-900/60 border border-slate-700/50 rounded-2xl overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/20 cursor-pointer"
+          (click)="viewImage(image.id)">
+          
+          <!-- Image -->
+          <div class="relative aspect-[16/9] overflow-hidden bg-black">
+            <img 
+              [src]="image.imageUrl" 
+              [alt]="image.title"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              loading="lazy">
+            
+            <!-- Overlay gradient -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            
+            <!-- Favorite button -->
+            <button 
+              (click)="removeFavorite(image.id); $event.stopPropagation()"
+              class="absolute top-3 right-3 p-2 bg-red-600 hover:bg-red-700 rounded-full transition-all shadow-lg z-10"
+              title="Retirer des favoris">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            
+            <!-- Date badge -->
+            <div class="absolute top-3 left-3 px-3 py-1 bg-blue-600/90 backdrop-blur-sm rounded-full">
+              <span class="text-white text-xs font-semibold">{{ image.date | date: 'yyyy' }}</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-4">
+            <h3 class="text-white text-lg font-bold mb-2 line-clamp-2 group-hover:text-blue-400 transition-colors select-text">
+              {{ image.title }}
+            </h3>
+            <p class="text-slate-400 text-sm line-clamp-3 mb-3 select-text">
+              {{ image.description || 'Aucune description disponible.' }}
+            </p>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-500">{{ image.date | date: 'mediumDate' }}</span>
+              <span class="text-blue-400 font-semibold group-hover:underline">Voir →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
