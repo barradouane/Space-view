@@ -6,6 +6,19 @@ Explore NASA imagery by category, open a detailed view and save a personal colle
 
 [Application routes](src/app/app.routes.ts) · [Firebase service](src/app/services/fire-base.service.ts) · [Saved images](src/app/services/saved-images.service.ts)
 
+## Gallery navigation
+
+```mermaid
+flowchart TD
+    A["Sign in"] --> B["Email and password"]
+    A --> C["Google popup"]
+    B --> D["Firebase Authentication"]
+    C --> D
+    D --> E["Gallery dashboard"]
+    E --> F["Image details"]
+    F --> G["Favourites in Firestore"]
+```
+
 ## From sign-in to a saved image
 
 1. The [sign-in component](src/app/components/authentication/authentication.component.ts) accepts email and password or opens a Google sign-in popup. Firebase Authentication manages the session and its tokens.
@@ -24,20 +37,6 @@ npx ng serve
 
 Open [localhost:4200](http://localhost:4200/). To check session restoration, sign in, save an image and reload the dashboard. Sign out and revisit the dashboard to check the redirect.
 
-## Angular tooling
+## Build and test
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
+Run `npx ng build` for a production build or `npx ng test` to run the Angular unit tests.
